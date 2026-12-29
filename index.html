@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevToolsHelm – free browser developer tools</title>
+  <meta name="description" content="Free browser-based developer tools: JSON formatter, Base64, URL and HTML encoding, number conversion, JWT decoder, hashes, UUID and random string generators, regex tester, and text tools. Everything runs on your device. No account.">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://devtools.helmhubtools.com/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:title" content="DevToolsHelm – free browser developer tools">
+  <meta property="og:description" content="Free browser-based developer tools: JSON formatter, Base64, URL and HTML encoding, number conversion, JWT decoder, hashes, UUID and random string generators, regex tester, and text tools. Everything runs on your device. No account.">
+  <meta property="og:url" content="https://devtools.helmhubtools.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevToolsHelm">
+  <meta property="og:image" content="https://devtools.helmhubtools.com/og-pinkgiant-v1.png">
+  <meta property="og:image:alt" content="DevToolsHelm. Free developer tools that run right in your browser.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DevToolsHelm – free browser developer tools">
+  <meta name="twitter:description" content="Free browser-based developer tools: JSON formatter, Base64, URL and HTML encoding, number conversion, JWT decoder, hashes, UUID and random string generators, regex tester, and text tools. Everything runs on your device. No account.">
+  <meta name="twitter:image" content="https://devtools.helmhubtools.com/og-pinkgiant-v1.png">
+  <meta name="twitter:image:alt" content="DevToolsHelm. Free developer tools that run right in your browser.">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">DT</span><span>DevToolsHelm</span></a>
+      <nav aria-label="Primary"><ul><li><a href="./index.html">Tools</a></li><li><a href="./about.html">About</a></li><li><a href="./help.html">Help</a></li><li><a href="./privacy.html">Privacy</a></li></ul></nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <section class="hero">
+        <p class="eyebrow">14 tools live · more planned · no account</p>
+        <h1>DevToolsHelm</h1>
+        <section class="brand-block">
+          <p>DevToolsHelm is a free collection of small developer tools that run in your web browser.</p>
+          <p>It offers 14 tools in 5 groups. Everything you enter is processed on your device.</p>
+          <p>DevToolsHelm is part of the <a href="https://helmhubtools.com">Helm Hub</a> family, published by Ivan Mokrooussov.</p>
+        </section>
+        <div class="cta-row">
+          <a class="btn" href="#formatters">Browse the tools</a>
+          <a class="btn ghost" href="./privacy.html">What stays local</a>
+          <a class="btn ghost" href="./tools/json-formatter.html">JSON formatter</a>
+          <a class="btn ghost" href="./tools/jwt-decoder.html">JWT decoder</a>
+        </div>
+        <ul class="stats">
+          <li><b>14</b> live tools</li>
+          <li><b>5</b> groups</li>
+          <li><b>100%</b> client-side</li>
+          <li><b>MIT</b> open source</li>
+        </ul>
+        <p class="small">All processing happens in your browser. There is no account, no storage of your input, and no analytics.</p>
+      </section>
+
+      <section id="formatters">
+        <h2><a href="#formatters">Formatters &amp; validators</a></h2>
+        <p class="small">Format and validate JSON, or encode and decode HTML entities.</p>
+        <ul class="tool-grid">
+          <li><a href="./tools/json-formatter.html"><strong>JSON formatter &amp; validator</strong><span>Parse, pretty-print with 2-space indent, minify, or show the exact parser error. Optional key sorting.</span></a></li>
+          <li><a href="./tools/html-entities.html"><strong>HTML entities</strong><span>Encode special characters to HTML entities or decode entities back to text.</span></a></li>
+        </ul>
+      </section>
+
+      <section id="converters">
+        <h2><a href="#converters">Encoders, converters &amp; hashes</a></h2>
+        <p class="small">Transform text and data between common encodings and digests without leaving the page.</p>
+        <ul class="tool-grid">
+          <li><a href="./tools/base64.html"><strong>Base64 encode / decode</strong><span>UTF-8 text to Base64 and back. Optional URL-safe alphabet.</span></a></li>
+          <li><a href="./tools/url-codec.html"><strong>URL encode / decode</strong><span>encodeURIComponent / encodeURI and percent-decoding.</span></a></li>
+          <li><a href="./tools/hash-generator.html"><strong>Hash generator</strong><span>SHA-1, SHA-256, SHA-384, SHA-512 via Web Crypto. MD5 is not offered (deliberately).</span></a></li>
+          <li><a href="./tools/jwt-decoder.html"><strong>JWT decoder</strong><span>Decode header and payload of a JWT. The signature is not verified.</span></a></li>
+          <li><a href="./tools/number-base.html"><strong>Number base converter</strong><span>Binary, octal, decimal and hexadecimal conversion.</span></a></li>
+        </ul>
+      </section>
+
+      <section id="generators">
+        <h2><a href="#generators">Generators</a></h2>
+        <p class="small">Create identifiers and random strings, or turn text into a URL-friendly slug.</p>
+        <ul class="tool-grid">
+          <li><a href="./tools/uuid-generator.html"><strong>UUID generator</strong><span>Version-4 UUIDs via crypto.randomUUID. Generate one or many.</span></a></li>
+          <li><a href="./tools/random-string.html"><strong>Random string generator</strong><span>Cryptographically strong random strings with length and character-set controls.</span></a></li>
+          <li><a href="./tools/slugify.html"><strong>Slugify</strong><span>Turn Latin text into a URL-safe slug with optional lowercasing and separator choice.</span></a></li>
+        </ul>
+      </section>
+
+      <section id="regex">
+        <h2><a href="#regex">Regex &amp; text</a></h2>
+        <p class="small">Test patterns and transform text safely in the browser.</p>
+        <ul class="tool-grid">
+          <li><a href="./tools/regex-tester.html"><strong>Regex tester</strong><span>JavaScript RegExp against text. Global flag added. Long-running searches are stopped.</span></a></li>
+          <li><a href="./tools/case-converter.html"><strong>Case converter</strong><span>camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and more.</span></a></li>
+          <li><a href="./tools/line-tools.html"><strong>Line tools</strong><span>Sort lines, remove duplicates, reverse, number lines, trim each line.</span></a></li>
+        </ul>
+      </section>
+
+      <section id="time">
+        <h2><a href="#time">Time</a></h2>
+        <p class="small">Convert between Unix timestamps and readable dates.</p>
+        <ul class="tool-grid">
+          <li><a href="./tools/unix-time.html"><strong>Unix timestamp converter</strong><span>Seconds or milliseconds ↔ UTC / local time. Convert a date back to a timestamp.</span></a></li>
+        </ul>
+      </section>
+
+      <section id="code">
+        <h2><a href="#code">Coming next</a></h2>
+        <p class="small">Coming next (not yet available): YAML ↔ JSON conversion, text comparison, and a cron expression explainer.</p>
+      </section>
+
+      <section id="help">
+        <h2>Help and support</h2>
+        <p>Choose a tool above, enter your text or choose its settings, and press the tool’s action button. Press <strong>Load sample</strong> where available to try an example. Use <strong>Copy result</strong> to save the answer.</p>
+        <p>Need help or found a problem? Visit <a href="./help.html">Help</a> or email <a href="mailto:hello@helmhubtools.com">hello@helmhubtools.com</a>.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>DevToolsHelm is part of <a href="https://helmhubtools.com">Helm Hub</a>, published by Ivan Mokrooussov.</p>
+        <p>Last updated: <time datetime="2026-12-29">December 29, 2026</time> · Version 1.0.0</p>
+      </div>
+      <div>
+        <p><a href="./index.html">All tools</a> · <a href="./about.html">About</a> · <a href="./privacy.html">Privacy</a> · <a href="./help.html">Help</a> · <a href="./LICENSE">MIT License</a></p>
+        <p>Support: <a href="mailto:hello@helmhubtools.com">hello@helmhubtools.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/common.js"></script>
+</body>
+</html>
