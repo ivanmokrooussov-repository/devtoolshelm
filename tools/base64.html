@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Base64 encode and decode – DevToolsHelm</title>
+  <meta name="description" content="Encode or decode UTF-8 text as Base64, with an optional URL-safe alphabet. Runs in the browser only.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://devtools.helmhubtools.com/tools/base64">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:title" content="Base64 encode and decode – DevToolsHelm">
+  <meta property="og:description" content="Encode or decode UTF-8 text as Base64, with an optional URL-safe alphabet. Runs in the browser only.">
+  <meta property="og:url" content="https://devtools.helmhubtools.com/tools/base64">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevToolsHelm">
+  <meta property="og:image" content="https://devtools.helmhubtools.com/og-pinkgiant-v1.png">
+  <meta property="og:image:alt" content="DevToolsHelm. Free developer tools that run right in your browser.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Base64 encode and decode – DevToolsHelm">
+  <meta name="twitter:description" content="Encode or decode UTF-8 text as Base64, with an optional URL-safe alphabet. Runs in the browser only.">
+  <meta name="twitter:image" content="https://devtools.helmhubtools.com/og-pinkgiant-v1.png">
+  <meta name="twitter:image:alt" content="DevToolsHelm. Free developer tools that run right in your browser.">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">DT</span><span>DevToolsHelm</span></a>
+      <nav aria-label="Primary"><ul><li><a href="../index.html">Tools</a></li><li><a href="../about.html">About</a></li><li><a href="../help.html">Help</a></li><li><a href="../privacy.html">Privacy</a></li></ul></nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#converters">Converters</a> / <span>Base64</span></nav>
+      <h1>Base64 encode and decode</h1>
+      <p class="lede">Encode UTF-8 text to Base64 or decode Base64 back to text. Optional URL-safe alphabet.</p>
+      <p class="answer">Encoding uses the browser’s TextEncoder + btoa path. Decoding reverses it. The URL-safe option swaps +/ for -_ and omits padding on encode.</p>
+      <p class="share-row"><button type="button" class="btn secondary" data-copy-link>Copy link to this tool</button></p>
+
+      <div class="tool-app" data-sample-text="Hello, DevToolsHelm">
+        <p class="note-local">Nothing you type is sent. The work stays in this browser.</p>
+        <form id="b64-form">
+          <label>Text <textarea name="text" spellcheck="false" rows="6"></textarea></label>
+          <div class="checks">
+            <label><input type="checkbox" name="urlsafe"> URL-safe alphabet</label>
+          </div>
+          <div class="actions">
+            <button type="submit" name="op" value="encode">Encode</button>
+            <button type="submit" class="secondary" name="op" value="decode">Decode</button>
+            <button type="button" class="secondary" data-sample>Load sample</button>
+          </div>
+        </form>
+        <div class="out" data-out aria-live="polite"></div>
+      </div>
+
+<h2>Worked example</h2>
+<pre class="record">Input:   Hello, DevToolsHelm
+Encoded: SGVsbG8sIERldlRvb2xzSGVsbQ==</pre>
+<h2>Notes</h2>
+<p>This tool converts UTF-8 text, including accented letters and emoji. Base64 (RFC 4648) is an encoding, not encryption. Tick URL-safe alphabet to encode or decode the URL-safe variant. Padding is optional when decoding.</p>
+
+<section class="tool-help"><h2>Help</h2><p>If this tool does not work as expected, see <a href="../help.html">Help and support</a> or email <a href="mailto:hello@helmhubtools.com">hello@helmhubtools.com</a>. Please do not email sensitive input.</p></section>
+
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>DevToolsHelm is part of <a href="https://helmhubtools.com">Helm Hub</a>, published by Ivan Mokrooussov.</p>
+        <p>Last updated: <time datetime="2026-12-29">December 29, 2026</time> · Version 1.0.0</p>
+      </div>
+      <div>
+        <p><a href="../index.html">All tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../help.html">Help</a> · <a href="../LICENSE">MIT License</a></p>
+        <p>Support: <a href="mailto:hello@helmhubtools.com">hello@helmhubtools.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script>
+  (function () {
+    function toB64(str, urlsafe) {
+      var bytes = new TextEncoder().encode(str);
+      var bin = "";
+      bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+      var b64 = btoa(bin);
+      if (urlsafe) b64 = b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      return b64;
+    }
+    function fromB64(str, urlsafe) {
+    str = str.replace(/\s+/g, "");
+    var pattern = urlsafe ? /^[A-Za-z0-9_-]*={0,2}$/ : /^[A-Za-z0-9+/]*={0,2}$/;
+    if (!pattern.test(str)) throw new Error("Invalid Base64 characters for the selected alphabet.");
+    var body = str.replace(/=+$/, ""), padding = str.length - body.length;
+    if (body.length % 4 === 1 || (padding && str.length % 4 !== 0)) throw new Error("Invalid Base64 length or padding.");
+    str = body.replace(/-/g, "+").replace(/_/g, "/");
+    while (str.length % 4) str += "=";
+    var bin = atob(str), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    try { return new TextDecoder("utf-8", {fatal: true, ignoreBOM: true}).decode(bytes); }
+    catch (e) { throw new Error("The decoded data is not UTF-8 text. It may be binary data, which this text tool does not display."); }
+  }
+  var form = document.getElementById("b64-form");
+    var out = document.querySelector("[data-out]");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = form.text.value;
+      var op = e.submitter ? e.submitter.value : "encode";
+      var urlsafe = form.urlsafe.checked;
+      out.className = "out";
+      try {
+        if (op === "encode") {
+          out.textContent = toB64(text, urlsafe);
+        } else {
+          out.textContent = fromB64(text, urlsafe);
+        }
+        out.classList.add("ok");
+      } catch (err) {
+        out.textContent = "Error: " + err.message;
+        out.classList.add("error");
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

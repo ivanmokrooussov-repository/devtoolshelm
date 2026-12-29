@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number base converter – DevToolsHelm</title>
+  <meta name="description" content="Convert numbers between binary, octal, decimal and hexadecimal. Browser only.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://devtools.helmhubtools.com/tools/number-base">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:title" content="Number base converter – DevToolsHelm">
+  <meta property="og:description" content="Convert numbers between binary, octal, decimal and hexadecimal. Browser only.">
+  <meta property="og:url" content="https://devtools.helmhubtools.com/tools/number-base">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevToolsHelm">
+  <meta property="og:image" content="https://devtools.helmhubtools.com/og-pinkgiant-v1.png">
+  <meta property="og:image:alt" content="DevToolsHelm. Free developer tools that run right in your browser.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Number base converter – DevToolsHelm">
+  <meta name="twitter:description" content="Convert numbers between binary, octal, decimal and hexadecimal. Browser only.">
+  <meta name="twitter:image" content="https://devtools.helmhubtools.com/og-pinkgiant-v1.png">
+  <meta name="twitter:image:alt" content="DevToolsHelm. Free developer tools that run right in your browser.">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">DT</span><span>DevToolsHelm</span></a>
+      <nav aria-label="Primary"><ul><li><a href="../index.html">Tools</a></li><li><a href="../about.html">About</a></li><li><a href="../help.html">Help</a></li><li><a href="../privacy.html">Privacy</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#time">Time &amp; numbers</a> / <span>Number base</span></nav>
+      <h1>Number base converter</h1>
+      <p class="lede">Convert integers between binary (2), octal (8), decimal (10) and hexadecimal (16).</p>
+      <p class="answer">Converts whole numbers exactly, including negative numbers and very large integers, using JavaScript BigInt.</p>
+      <p class="share-row"><button type="button" class="btn secondary" data-copy-link>Copy link to this tool</button></p>
+      <div class="tool-app" data-sample-text="255">
+        <p class="note-local">Nothing you type is sent. The work stays in this browser.</p>
+        <form id="base-form">
+          <label>Value <input type="text" name="value" placeholder="255 or 0xFF or 0b11111111" style="min-height:auto"></label>
+          <div class="checks">
+            <label>From base <select name="from"><option value="10" selected>10 (dec)</option><option value="2">2 (bin)</option><option value="8">8 (oct)</option><option value="16">16 (hex)</option></select></label>
+          </div>
+          <div class="actions">
+            <button type="submit">Convert</button>
+            <button type="button" class="secondary" data-sample>Load sample</button>
+          </div>
+        </form>
+        <div class="out" data-out aria-live="polite"></div>
+      </div>
+
+<h2>How to use it</h2>
+<p>Choose the base of your input, enter a whole number, and press Convert. Decimal <code>255</code> becomes binary <code>11111111</code>, octal <code>377</code>, and hexadecimal <code>FF</code>.</p>
+<p>The prefixes <code>0x</code>, <code>0b</code>, and <code>0o</code> automatically select hexadecimal, binary, and octal. Exception: when hexadecimal is selected, <code>0B</code> is read as hexadecimal digits because B is also a hexadecimal digit. Fractions are not supported.</p>
+
+<section class="tool-help"><h2>Help</h2><p>If this tool does not work as expected, see <a href="../help.html">Help and support</a> or email <a href="mailto:hello@helmhubtools.com">hello@helmhubtools.com</a>. Please do not email sensitive input.</p></section>
+
+
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p>DevToolsHelm is part of <a href="https://helmhubtools.com">Helm Hub</a>, published by Ivan Mokrooussov.</p>
+        <p>Last updated: <time datetime="2026-12-29">December 29, 2026</time> · Version 1.0.0</p>
+      </div>
+      <div>
+        <p><a href="../index.html">All tools</a> · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../help.html">Help</a> · <a href="../LICENSE">MIT License</a></p>
+        <p>Support: <a href="mailto:hello@helmhubtools.com">hello@helmhubtools.com</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/common.js"></script>
+  <script>
+(function () {
+  var form=document.getElementById("base-form");
+  var out=document.querySelector("[data-out]");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var raw=form.value.value.trim(),from=parseInt(form.from.value,10);
+    try{
+      if(!raw)throw new Error("Enter an integer to convert.");
+      if(raw.length>4096)throw new Error("Enter no more than 4096 characters.");
+      var sign=1n;
+      if(raw[0]==="-"||raw[0]==="+"){
+        if(raw[0]==="-")sign=-1n;
+        raw=raw.slice(1);
+      }
+      var prefix=/^0([xbo])(.*)$/i.exec(raw);
+      // Hexadecimal B is a digit, so 0B remains hexadecimal when base 16 is selected.
+      if(prefix && !(from===16 && prefix[1].toLowerCase()==="b")){
+        from={x:16,b:2,o:8}[prefix[1].toLowerCase()];
+        raw=prefix[2];
+      }
+      if(!raw)throw new Error("Enter digits after the prefix or sign.");
+      var digits="0123456789abcdef",n=0n;
+      for(var i=0;i<raw.length;i++){
+        var d=digits.indexOf(raw[i].toLowerCase());
+        if(d<0||d>=from)throw new Error("Invalid digit “"+raw[i]+"” for base "+from+".");
+        n=n*BigInt(from)+BigInt(d);
+      }
+      n*=sign;
+      out.textContent=[
+        "Binary (2):  "+n.toString(2),
+        "Octal  (8):  "+n.toString(8),
+        "Decimal(10): "+n.toString(10),
+        "Hex   (16):  "+n.toString(16).toUpperCase()
+      ].join("\n");
+      out.className="out ok";
+    }catch(err){
+      out.textContent="Error: "+err.message;
+      out.className="out error";
+    }
+  });
+})();
+</script>
+</body>
+</html>
